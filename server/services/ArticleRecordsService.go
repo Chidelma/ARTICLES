@@ -11,47 +11,31 @@ type ArticleRecordsService struct {
 }
 
 func (service *ArticleRecordsService) Names() (ArticleIndex, error) {
-	const statement = "SELECT name FROM articles ORDER BY name COLLATE NOCASE LIMIT 1000"
-	rows, failure := service.rowsOf(statement, []any{})
-	return service.index(rows), failure
+	prepared := service.prepare()
+	rows, failure := service.dataSource.Query("SELECT name FROM articles ORDER BY name COLLATE NOCASE LIMIT 1000", []any{})
+	articles, unreadable := service.decode(rows)
+	return service.index(articles), errors.Join(prepared, failure, unreadable)
 }
 
 func (service *ArticleRecordsService) Find(name string) (Article, error) {
-	const statement = "SELECT name, text FROM articles WHERE name = ?"
-	rows, failure := service.rowsOf(statement, []any{name})
-	return service.first(rows, failure)
+	prepared := service.prepare()
+	rows, failure := service.dataSource.Query("SELECT name, text FROM articles WHERE name = ?", []any{name})
+	articles, unreadable := service.decode(rows)
+	return service.first(articles, errors.Join(prepared, failure, unreadable))
 }
 
 func (service *ArticleRecordsService) Store(article Article) (Article, error) {
-	const statement = "INSERT INTO articles (name, text) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET text = excluded.text"
-	return article, service.write(statement, []any{article.Name, article.Text})
-}
-
-func (service *ArticleRecordsService) write(statement string, values []any) error {
-	if failure := service.prepare(); failure != nil {
-		return failure
-	}
-	_, failure := service.dataSource.Execute(statement, values)
-	return failure
-}
-
-func (service *ArticleRecordsService) rowsOf(statement string, values []any) ([]Article, error) {
-	if failure := service.prepare(); failure != nil {
-		return nil, failure
-	}
-	return service.decode(service.dataSource.Query(statement, values))
+	prepared := service.prepare()
+	_, failure := service.dataSource.Execute("INSERT INTO articles (name, text) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET text = excluded.text", []any{article.Name, article.Text})
+	return article, errors.Join(prepared, failure)
 }
 
 func (service *ArticleRecordsService) prepare() error {
-	const table = "CREATE TABLE IF NOT EXISTS articles (name TEXT PRIMARY KEY, text TEXT NOT NULL)"
-	_, failure := service.dataSource.Execute(table, []any{})
+	_, failure := service.dataSource.Execute("CREATE TABLE IF NOT EXISTS articles (name TEXT PRIMARY KEY, text TEXT NOT NULL)", []any{})
 	return failure
 }
 
-func (service *ArticleRecordsService) decode(rows any, failure error) ([]Article, error) {
-	if failure != nil {
-		return nil, failure
-	}
+func (service *ArticleRecordsService) decode(rows any) ([]Article, error) {
 	articles := []Article{}
 	encoded, failure := json.Marshal(rows)
 	return articles, errors.Join(failure, json.Unmarshal(encoded, &articles))

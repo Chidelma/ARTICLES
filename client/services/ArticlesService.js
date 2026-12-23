@@ -12,12 +12,12 @@ export default class ArticlesService {
   isEmpty = false
   name = ''
   text = ''
-  typed = ''
+  _typed = ''
   found = false
   missing = false
   saved = false
   problem = ''
-  typedName = ''
+  _typedName = ''
 
   @OnStart
   async initialize() {
@@ -26,17 +26,17 @@ export default class ArticlesService {
 
   /** @param {Event} event */
   nameTyped(event) {
-    this.typedName = this._valueOf(event)
+    this._typedName = this._valueOf(event)
   }
 
   /** @param {Event} event */
   textTyped(event) {
-    this.typed = this._valueOf(event)
+    this._typed = this._valueOf(event)
     this.saved = false
   }
 
   create() {
-    this._visit(this.typedName.trim())
+    this._visit(this._typedName.trim())
   }
 
   async save() {
@@ -84,15 +84,14 @@ export default class ArticlesService {
 
   /** @param {string} path @returns {string} */
   _nameIn(path) {
-    return decodeURIComponent(path.replace(/\/+$/, '').split(ArticlesService._rootPath).pop() ?? '')
+    return decodeURIComponent(String(path.replace(/\/+$/, '').split(ArticlesService._rootPath).pop()))
   }
 
-  async _list() {
-    try {
-      this._show((await this.articlesClient.getArticles()).names)
-    } catch (error) {
-      this._fail(error)
-    }
+  _list() {
+    return this.articlesClient.getArticles().then(
+      (index) => this._show(index.names),
+      (error) => this._fail(error),
+    )
   }
 
   /** @param {string[]} names */
@@ -102,19 +101,18 @@ export default class ArticlesService {
   }
 
   /** @param {string} name */
-  async _load(name) {
+  _load(name) {
     this.name = name
-    try {
-      this._fill(await this.articlesClient.getArticle(name))
-    } catch (error) {
-      this._failLoad(error)
-    }
+    return this.articlesClient.getArticle(name).then(
+      (article) => this._fill(article),
+      (error) => this._failLoad(error),
+    )
   }
 
   /** @param {Article} article */
   _fill(article) {
     this.text = article.text
-    this.typed = article.text
+    this._typed = article.text
     this.found = true
   }
 
@@ -127,19 +125,23 @@ export default class ArticlesService {
     this._fail(error)
   }
 
-  async _write() {
+  _write() {
     this.saved = false
     this.problem = ''
-    try {
-      this._fill(await this.articlesClient.putArticle(this.name, { text: this.typed }))
-      this.saved = true
-    } catch (error) {
-      this._fail(error)
-    }
+    return this.articlesClient.putArticle(this.name, { text: this._typed }).then(
+      (article) => this._keep(article),
+      (error) => this._fail(error),
+    )
+  }
+
+  /** @param {Article} article */
+  _keep(article) {
+    this._fill(article)
+    this.saved = true
   }
 
   /** @param {unknown} error */
   _fail(error) {
-    this.problem = Behaviors.errorBody(error)?.message ?? ArticlesService._failureText
+    this.problem = Object.assign({ message: ArticlesService._failureText }, Behaviors.errorBody(error)).message
   }
 }

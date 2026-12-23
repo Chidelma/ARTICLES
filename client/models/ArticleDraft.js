@@ -1,3 +1,5 @@
-export default class ArticleDraft {
-  text = ''
-}
+/**
+ * @typedef {object} ArticleDraft
+ * @property {string} text
+ */
+export {}

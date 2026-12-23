@@ -27,10 +27,13 @@ export default class ArticlesServiceTest {
     Assert.equals('100%', articles.text)
   }
 
-  testNameTypedKeepsTheName() {
+  testNameTypedIsUsedByCreate() {
+    let address = ''
+    globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: (value) => { address = value } }))
     const articles = this.construct(ArticlesService)
-    articles.nameTyped({ target: { value: 'Two words' } })
-    Assert.equals('Two words', articles.typedName)
+    articles.nameTyped({ target: { value: ' Two words ' } })
+    articles.create()
+    Assert.equals('/edit/Two%20words', address)
   }
 
   testTextTypedClearsTheSavedMark() {
@@ -41,9 +44,10 @@ export default class ArticlesServiceTest {
   }
 
   testCreateIgnoresAnEmptyName() {
-    const articles = this.construct(ArticlesService)
-    articles.create()
-    Assert.equals('', articles.typedName)
+    let visits = 0
+    globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: () => { visits += 1 } }))
+    this.construct(ArticlesService).create()
+    Assert.equals(0, visits)
   }
 
   testReadHrefEncodesTheName() {

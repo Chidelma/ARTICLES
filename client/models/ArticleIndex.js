@@ -1,4 +1,5 @@
-export default class ArticleIndex {
-  /** @type {string[]} */
-  names = []
-}
+/**
+ * @typedef {object} ArticleIndex
+ * @property {string[]} names
+ */
+export {}

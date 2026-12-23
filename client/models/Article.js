@@ -1,4 +1,6 @@
-export default class Article {
-  name = ''
-  text = ''
-}
+/**
+ * @typedef {object} Article
+ * @property {string} name
+ * @property {string} text
+ */
+export {}
