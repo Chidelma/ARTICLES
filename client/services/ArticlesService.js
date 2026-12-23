@@ -17,6 +17,7 @@ export default class ArticlesService {
   _typed = ''
   found = false
   missing = false
+  loaded = false
   saved = false
   problem = ''
   _typedName = ''
@@ -120,12 +121,14 @@ export default class ArticlesService {
     this.text = article.text
     this._typed = article.text
     this.found = true
+    this.loaded = true
   }
 
   /** @param {unknown} error */
   _failLoad(error) {
     if (Behaviors.errorStatus(error) === ArticlesService._missingStatus) {
       this.missing = true
+      this.loaded = true
       return
     }
     this._fail(error)

@@ -16,6 +16,7 @@ export default class ArticlesServiceTest {
     const articles = this._articlesAt('/Nobody')
     await articles.initialize()
     Assert.equals(true, articles.missing)
+    Assert.equals(true, articles.loaded)
   }
 
   async testSaveMarksTheArticleSaved() {

@@ -1,12 +1,14 @@
 <h1>{articles.name}</h1>
-<w-textarea label="Text" rows="12" auto-grow :value="articles.text" on:input="articles.textTyped($event)"></w-textarea>
+<logic :if="articles.loaded">
+  <w-textarea label="Text" rows="12" auto-grow :value="articles.text" on:input="articles.textTyped($event)"></w-textarea>
+  <div class="actions">
+    <w-btn variant="filled" color="primary" on:click="articles.save()">Save</w-btn>
+    <w-btn variant="text" :href="articles.readHref()">Cancel</w-btn>
+  </div>
+</logic>
 <logic :if="articles.problem">
   <p class="problem" role="alert">{articles.problem}</p>
 </logic>
-<div class="actions">
-  <w-btn variant="filled" color="primary" on:click="articles.save()">Save</w-btn>
-  <w-btn variant="text" :href="articles.readHref()">Cancel</w-btn>
-</div>
 <logic :if="articles.saved">
   <w-snackbar open text="Article saved" location="bottom" color="success"></w-snackbar>
 </logic>
