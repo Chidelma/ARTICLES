@@ -60,3 +60,12 @@ test('the service refuses what it must refuse', async ({ request }) => {
     expect((await put('Percent-text', first)).status()).toBe(200);
     expect((await (await request.get(`${path}/Percent-text`)).json()).text).toBe(first);
 });
+
+test('the page links its own tab icon', async ({ page, request }) => {
+    await page.goto('/');
+    const href = await page.locator('link[rel="icon"]').getAttribute('href');
+    expect(href).toBe('/shared/assets/icon.svg');
+    const icon = await request.get(href);
+    expect(icon.status()).toBe(200);
+    expect(await icon.text()).toContain('<svg');
+});

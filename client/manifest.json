@@ -4,6 +4,9 @@
   "description": "A small wiki: list, read and edit articles.",
   "start_url": "/",
   "display": "browser",
+  "icons": [
+    {"src": "/shared/assets/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ],
   "tac": {
     "scripts": ["/shared/assets/duvay/duvay.min.js"],
     "styles": ["/shared/assets/duvay/duvay.min.css", "/shared/styles/app.css"],
