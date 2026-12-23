@@ -48,6 +48,9 @@ The front end prints its address when it is ready.
 
 ## Test
 
+The service tests and the browser test write test articles into the database
+that `.env` names. Point `.env` at a spare file before you run them.
+
 ```bash
 bun install
 ```
