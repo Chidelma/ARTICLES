@@ -18,7 +18,7 @@ test('creates an article, reads it and edits it', async ({ page }) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push(error.message));
     await page.goto('/');
-    await page.waitForLoadState('networkidle');
+    await expect(page.getByText('No articles yet').or(page.getByRole('list'))).toBeVisible();
     await picture(page, 'list-at-start');
     await page.getByLabel('New article name').fill('two words');
     await page.getByRole('button', { name: 'Create' }).click();
