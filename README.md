@@ -2,6 +2,14 @@
 
 A small wiki. You can list, read and edit articles.
 
+## State
+
+An example app, still early. It runs on one computer for development:
+
+- Listing, reading and editing work, and have tests.
+- There is no sign-in, no delete and no release.
+- It is not deployed anywhere, and is not ready for a public network.
+
 It is also an example of an app built with:
 
 - **KYCKR** for the back end (`server/`, written in Go),
@@ -17,6 +25,11 @@ every article. Do not put it on a public network. Sign-in is a later item.
 
 - The `yckr` command with KYCKR and KWYCKR from their `develop` branches.
   There is no published release yet, so you build them from source.
+  Then tell each command below where your two builds are:
+
+  ```bash
+  export KYCKR=/full/path/to/kyckr KWYCKR=/full/path/to/kwyckr
+  ```
 - Go and Bun.
 - Node.js for the browser test.
 
@@ -37,11 +50,11 @@ echo "ARTICLES_DATABASE_URL=sqlite://$PWD/data/articles.db" > .env
 Start the back end, then the front end, in two terminals:
 
 ```bash
-yckr --k serve
+yckr --k --k-path "$KYCKR" serve
 ```
 
 ```bash
-yckr --kw serve
+yckr --kw --kw-path "$KWYCKR" serve
 ```
 
 The front end prints its address when it is ready.
@@ -56,11 +69,11 @@ bun install
 ```
 
 ```bash
-yckr --k test --coverage
+yckr --k --k-path "$KYCKR" test --coverage
 ```
 
 ```bash
-yckr --kw test --coverage
+yckr --kw --kw-path "$KWYCKR" test --coverage
 ```
 
 The browser test needs a running app. Set `ARTICLES_URL` to the address of the
