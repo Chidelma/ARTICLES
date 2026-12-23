@@ -1,0 +1,1 @@
+.page { display: grid; gap: var(--w-space-6); max-width: 44rem; margin: 0 auto; padding: var(--w-space-6) var(--w-space-4); box-sizing: border-box; }

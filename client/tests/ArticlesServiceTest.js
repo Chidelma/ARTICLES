@@ -30,14 +30,14 @@ export default class ArticlesServiceTest {
   testNameTypedIsUsedByCreate() {
     let address = ''
     globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: (value) => { address = value } }))
-    const articles = this.construct(ArticlesService)
+    const articles = this._idleArticles()
     articles.nameTyped({ target: { value: ' Two words ' } })
     articles.create()
     Assert.equals('/edit/Two%20words', address)
   }
 
   testTextTypedClearsTheSavedMark() {
-    const articles = this.construct(ArticlesService)
+    const articles = this._idleArticles()
     articles.saved = true
     articles.textTyped({ target: { value: 'x' } })
     Assert.equals(false, articles.saved)
@@ -46,20 +46,25 @@ export default class ArticlesServiceTest {
   testCreateIgnoresAnEmptyName() {
     let visits = 0
     globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: () => { visits += 1 } }))
-    this.construct(ArticlesService).create()
+    this._idleArticles().create()
     Assert.equals(0, visits)
   }
 
   testReadHrefEncodesTheName() {
-    const articles = this.construct(ArticlesService)
+    const articles = this._idleArticles()
     articles.name = 'Two words'
     Assert.equals('/Two%20words', articles.readHref())
   }
 
   testEditHrefEncodesTheName() {
-    const articles = this.construct(ArticlesService)
+    const articles = this._idleArticles()
     articles.name = 'Two words'
     Assert.equals('/edit/Two%20words', articles.editHref())
+  }
+
+  _idleArticles() {
+    this.articlesClient = {}
+    return this.construct(ArticlesService)
   }
 
   /** @param {string} path */

@@ -68,3 +68,15 @@ func (test *ArticlesControllerTest) TestPercentTextComesBackUnchanged() error {
 	Assert.Equals(text, read.Text)
 	return errors.Join(failure, readFailure)
 }
+
+func (test *ArticlesControllerTest) TestAMissingArticleHasAPublicCode() {
+	Assert.Equals("article-not-found", (&ArticlesErrorHandler{}).Missing(&ArticleNotFound{}).Code)
+}
+
+func (test *ArticlesControllerTest) TestARefusedNameHasAPublicCode() {
+	Assert.Equals("article-name-refused", (&ArticlesErrorHandler{}).BadName(&ArticleNameRefused{}).Code)
+}
+
+func (test *ArticlesControllerTest) TestATooLargeTextHasAPublicCode() {
+	Assert.Equals("article-text-too-large", (&ArticlesErrorHandler{}).TooLarge(&ArticleTextTooLarge{}).Code)
+}
