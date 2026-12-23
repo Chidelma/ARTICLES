@@ -18,8 +18,8 @@ func (test *ArticlesControllerTest) controller() *ArticlesController {
 }
 
 func (test *ArticlesControllerTest) TestASavedArticleIsReadBack() error {
-	saved, failure := test.controller().PutArticle("Saved one", ArticleDraft{Text: "first"})
-	read, readFailure := test.controller().GetArticle("Saved one")
+	saved, failure := test.controller().PutArticle("Saved-one", ArticleDraft{Text: "first"})
+	read, readFailure := test.controller().GetArticle("Saved-one")
 	Assert.Equals("first", saved.Text)
 	Assert.Equals("first", read.Text)
 	return errors.Join(failure, readFailure)
@@ -41,7 +41,7 @@ func (test *ArticlesControllerTest) TestTheListHoldsASavedName() error {
 }
 
 func (test *ArticlesControllerTest) TestAMissingNameIsNotFound() error {
-	_, failure := test.controller().GetArticle("No such article")
+	_, failure := test.controller().GetArticle("No-such-article")
 	var missing *ArticleNotFound
 	Assert.Equals(true, errors.As(failure, &missing))
 	return nil
@@ -79,4 +79,11 @@ func (test *ArticlesControllerTest) TestARefusedNameHasAPublicCode() {
 
 func (test *ArticlesControllerTest) TestATooLargeTextHasAPublicCode() {
 	Assert.Equals("article-text-too-large", (&ArticlesErrorHandler{}).TooLarge(&ArticleTextTooLarge{}).Code)
+}
+
+func (test *ArticlesControllerTest) TestANameWithASpaceIsRefused() error {
+	_, failure := test.controller().PutArticle("two words", ArticleDraft{Text: "x"})
+	var refused *ArticleNameRefused
+	Assert.Equals(true, errors.As(failure, &refused))
+	return nil
 }

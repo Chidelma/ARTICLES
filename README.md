@@ -85,9 +85,10 @@ bun run test:browser
 | `GET /api/articles/{name}` | `{"name", "text"}`, or 404 |
 | `PUT /api/articles/{name}` with `{"text"}` | saves the article |
 
-A name has 1 to 80 letters, numbers, spaces, hyphens or underscores. It starts
-with a letter or number and does not end with a space (else 400). A text has at
-most 65536 bytes (else 413).
+A name has 1 to 80 letters (A to Z), numbers, hyphens or underscores. It starts
+with a letter or number (else 400). A text has at most 65536 bytes (else 413).
+Spaces and other letters are not allowed, because KWYCKR pages cannot send them
+in an address yet.
 
 ## Change the DuVay files
 

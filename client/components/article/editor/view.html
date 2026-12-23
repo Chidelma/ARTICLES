@@ -4,7 +4,7 @@
   <p class="problem" role="alert">{articles.problem}</p>
 </logic>
 <div class="actions">
-  <w-btn color="primary" on:click="articles.save()">Save</w-btn>
+  <w-btn variant="filled" color="primary" on:click="articles.save()">Save</w-btn>
   <w-btn variant="text" :href="articles.readHref()">Cancel</w-btn>
 </div>
 <logic :if="articles.saved">

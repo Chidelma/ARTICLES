@@ -3,6 +3,8 @@ export default class ArticlesService {
   static _rootPath = '/'
   static _editPrefix = '/edit/'
   static _missingStatus = 404
+  static _namePattern = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/
+  static _nameRule = 'A name uses letters A to Z, numbers, - and _. It starts with a letter or number.'
   static _failureText = 'Something went wrong. Please try again.'
   /** @type {ArticlesClient} */
   @Needs
@@ -69,7 +71,11 @@ export default class ArticlesService {
 
   /** @param {string} name */
   _visit(name) {
-    if (name) location.assign(this._editHrefOf(name))
+    if (ArticlesService._namePattern.test(name)) {
+      location.assign(this._editHrefOf(name))
+      return
+    }
+    this.problem = ArticlesService._nameRule
   }
 
   /** @param {string} name @returns {string} */
@@ -142,6 +148,7 @@ export default class ArticlesService {
 
   /** @param {unknown} error */
   _fail(error) {
-    this.problem = Object.assign({ message: ArticlesService._failureText }, Behaviors.errorBody(error)).message
+    const refused = { invalid: { message: ArticlesService._nameRule } }[Object(error).code]
+    this.problem = Object.assign({ message: ArticlesService._failureText }, refused, Behaviors.errorBody(error)).message
   }
 }

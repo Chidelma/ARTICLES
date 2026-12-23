@@ -31,9 +31,9 @@ export default class ArticlesServiceTest {
     let address = ''
     globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: (value) => { address = value } }))
     const articles = this._idleArticles()
-    articles.nameTyped({ target: { value: ' Two words ' } })
+    articles.nameTyped({ target: { value: ' Two-words ' } })
     articles.create()
-    Assert.equals('/edit/Two%20words', address)
+    Assert.equals('/edit/Two-words', address)
   }
 
   testTextTypedClearsTheSavedMark() {
@@ -48,6 +48,14 @@ export default class ArticlesServiceTest {
     globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: () => { visits += 1 } }))
     this._idleArticles().create()
     Assert.equals(0, visits)
+  }
+
+  testCreateExplainsARefusedName() {
+    globalThis.location = /** @type {Location} */ (/** @type {unknown} */ ({ assign: () => {} }))
+    const articles = this._idleArticles()
+    articles.nameTyped({ target: { value: 'two words' } })
+    articles.create()
+    Assert.equals(true, articles.problem.startsWith('A name uses'))
   }
 
   testReadHrefEncodesTheName() {

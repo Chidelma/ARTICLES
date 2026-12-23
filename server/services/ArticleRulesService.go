@@ -3,7 +3,6 @@ package main
 import (
 	"errors"
 	"regexp"
-	"strings"
 )
 
 // @Service
@@ -18,8 +17,8 @@ func (service *ArticleRulesService) CheckName(name string) error {
 }
 
 func (service *ArticleRulesService) matchName(name string) error {
-	const allowed = `^[\p{L}\p{N}][\p{L}\p{N}_ -]{0,79}$`
-	if !regexp.MustCompile(allowed).MatchString(name) || strings.HasSuffix(name, " ") {
+	const allowed = `^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`
+	if !regexp.MustCompile(allowed).MatchString(name) {
 		return &ArticleNameRefused{}
 	}
 	return nil

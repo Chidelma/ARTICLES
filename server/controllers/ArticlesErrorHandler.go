@@ -12,7 +12,7 @@ func (handler *ArticlesErrorHandler) Missing(failure *ArticleNotFound) Problem {
 // @HandlesError
 // @ResponseStatus(400)
 func (handler *ArticlesErrorHandler) BadName(failure *ArticleNameRefused) Problem {
-	return Problem{Code: "article-name-refused", Message: "Use 1 to 80 letters, numbers, spaces, hyphens or underscores. Start with a letter or number."}
+	return Problem{Code: "article-name-refused", Message: "Use 1 to 80 letters (A to Z), numbers, hyphens or underscores. Start with a letter or number."}
 }
 
 // @HandlesError

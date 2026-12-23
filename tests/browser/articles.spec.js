@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const name = `Browser test ${Date.now()}`;
-const address = encodeURIComponent(name);
+const name = `Browser-test-${Date.now()}`;
 const first = '100% sure: %s, %20 and <b>plain text</b>';
 const second = 'A second text.';
 const shots = process.env.SHOTS;
@@ -19,13 +18,18 @@ test('creates an article, reads it and edits it', async ({ page }) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push(error.message));
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await picture(page, 'list-at-start');
+    await page.getByLabel('New article name').fill('two words');
+    await page.getByRole('button', { name: 'Create' }).click();
+    await expect(page.getByRole('alert')).toContainText('A name uses');
     await page.getByLabel('New article name').fill(name);
     await page.getByRole('button', { name: 'Create' }).click();
     await page.getByLabel('Text').fill(first);
     await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.getByText('Article saved')).toBeVisible();
     await picture(page, 'edit');
-    await page.goto(`/${address}`);
+    await page.goto(`/${name}`);
     await expect(page.locator('.body')).toHaveText(first);
     await picture(page, 'read');
     await page.getByRole('link', { name: 'Edit' }).click();
@@ -41,7 +45,7 @@ test('creates an article, reads it and edits it', async ({ page }) => {
 });
 
 test('shows an empty state for a name that does not exist', async ({ page }) => {
-    await page.goto('/Nothing%20here');
+    await page.goto('/Nothing-here');
     await expect(page.getByText('No article has this name')).toBeVisible();
     await picture(page, 'missing');
 });
@@ -49,10 +53,10 @@ test('shows an empty state for a name that does not exist', async ({ page }) => 
 test('the service refuses what it must refuse', async ({ request }) => {
     const path = '/api/articles';
     const put = (article, text) => request.put(`${path}/${article}`, { data: { text } });
-    expect((await request.get(`${path}/Nothing%20here`)).status()).toBe(404);
+    expect((await request.get(`${path}/Nothing-here`)).status()).toBe(404);
     expect((await put('bad%21name', 'x')).status()).toBe(400);
     expect((await put('a'.repeat(81), 'x')).status()).toBe(400);
     expect((await put('Large', 'a'.repeat(65537))).status()).toBe(413);
-    expect((await put('Percent%20text', first)).status()).toBe(200);
-    expect((await (await request.get(`${path}/Percent%20text`)).json()).text).toBe(first);
+    expect((await put('Percent-text', first)).status()).toBe(200);
+    expect((await (await request.get(`${path}/Percent-text`)).json()).text).toBe(first);
 });
