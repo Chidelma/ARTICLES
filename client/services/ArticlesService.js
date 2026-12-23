@@ -1,5 +1,6 @@
 @Service
 export default class ArticlesService {
+  static _rootPath = '/'
   static _editPrefix = '/edit/'
   static _missingStatus = 404
   static _failureText = 'Something went wrong. Please try again.'
@@ -44,7 +45,7 @@ export default class ArticlesService {
 
   /** @returns {string} */
   readHref() {
-    return `/${encodeURIComponent(this.name)}`
+    return this._readHrefOf(this.name)
   }
 
   /** @returns {string} */
@@ -54,7 +55,7 @@ export default class ArticlesService {
 
   /** @param {string} path */
   async _open(path) {
-    if (path === '/') {
+    if (path === ArticlesService._rootPath) {
       await this._list()
       return
     }
@@ -72,13 +73,18 @@ export default class ArticlesService {
   }
 
   /** @param {string} name @returns {string} */
+  _readHrefOf(name) {
+    return `${ArticlesService._rootPath}${encodeURIComponent(name)}`
+  }
+
+  /** @param {string} name @returns {string} */
   _editHrefOf(name) {
     return `${ArticlesService._editPrefix}${encodeURIComponent(name)}`
   }
 
   /** @param {string} path @returns {string} */
   _nameIn(path) {
-    return decodeURIComponent(path.replace(/\/+$/, '').split('/').pop() ?? '')
+    return decodeURIComponent(path.replace(/\/+$/, '').split(ArticlesService._rootPath).pop() ?? '')
   }
 
   async _list() {
@@ -91,7 +97,7 @@ export default class ArticlesService {
 
   /** @param {string[]} names */
   _show(names) {
-    this.entries = names.map((name) => ({ name, href: `/${encodeURIComponent(name)}` }))
+    this.entries = names.map((name) => ({ name, href: this._readHrefOf(name) }))
     this.isEmpty = names.length === 0
   }
 

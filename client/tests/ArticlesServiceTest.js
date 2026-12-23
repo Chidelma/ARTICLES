@@ -60,7 +60,6 @@ export default class ArticlesServiceTest {
 
   /** @param {string} path */
   _articlesAt(path) {
-    globalThis.history?.replaceState?.(null, '', path)
     globalThis.location = /** @type {Location} */ ({ pathname: path })
     return this.construct(ArticlesService)
   }

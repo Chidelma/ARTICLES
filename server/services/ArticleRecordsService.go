@@ -11,35 +11,35 @@ type ArticleRecordsService struct {
 }
 
 func (service *ArticleRecordsService) Names() (ArticleIndex, error) {
-	const sql = "SELECT name FROM articles ORDER BY name COLLATE NOCASE LIMIT 1000"
-	rows, failure := service.rowsOf(sql, []any{})
+	const statement = "SELECT name FROM articles ORDER BY name COLLATE NOCASE LIMIT 1000"
+	rows, failure := service.rowsOf(statement, []any{})
 	return service.index(rows), failure
 }
 
 func (service *ArticleRecordsService) Find(name string) (Article, error) {
-	const sql = "SELECT name, text FROM articles WHERE name = ?"
-	rows, failure := service.rowsOf(sql, []any{name})
+	const statement = "SELECT name, text FROM articles WHERE name = ?"
+	rows, failure := service.rowsOf(statement, []any{name})
 	return service.first(rows, failure)
 }
 
 func (service *ArticleRecordsService) Store(article Article) (Article, error) {
-	const sql = "INSERT INTO articles (name, text) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET text = excluded.text"
-	return article, service.write(sql, []any{article.Name, article.Text})
+	const statement = "INSERT INTO articles (name, text) VALUES (?, ?) ON CONFLICT (name) DO UPDATE SET text = excluded.text"
+	return article, service.write(statement, []any{article.Name, article.Text})
 }
 
-func (service *ArticleRecordsService) write(sql string, values []any) error {
+func (service *ArticleRecordsService) write(statement string, values []any) error {
 	if failure := service.prepare(); failure != nil {
 		return failure
 	}
-	_, failure := service.dataSource.Execute(sql, values)
+	_, failure := service.dataSource.Execute(statement, values)
 	return failure
 }
 
-func (service *ArticleRecordsService) rowsOf(sql string, values []any) ([]Article, error) {
+func (service *ArticleRecordsService) rowsOf(statement string, values []any) ([]Article, error) {
 	if failure := service.prepare(); failure != nil {
 		return nil, failure
 	}
-	return service.decode(service.dataSource.Query(sql, values))
+	return service.decode(service.dataSource.Query(statement, values))
 }
 
 func (service *ArticleRecordsService) prepare() error {
