@@ -1,27 +1,27 @@
+# The KYCKR and KWYCKR tools have no published release yet, so their tests run
+# on a developer machine. This workflow checks what needs no framework tool.
 name: CI
 
 on:
-  push:
-    branches: [main, master, staging, release/*]
   pull_request:
-    branches: [main, master, staging]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: "20"
-          cache: npm
-
-      - run: npm ci
-      - run: npm run lint --if-present
-      - run: npm run test:unit --if-present
-      - run: npm run build --if-present
+          go-version: stable
+      - uses: oven-sh/setup-bun@v2
+      - name: Go format
+        run: test -z "$(gofmt -l server)"
+      - name: DuVay files match the pinned source
+        run: |
+          bun scripts/duvay.mjs
+          git diff --stat --exit-code client/shared/assets/duvay
