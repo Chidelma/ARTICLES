@@ -1,0 +1,58 @@
+{
+  "prefix": "art",
+  "duvay": {
+    "release": "26.46.03",
+    "commit": "c1cb8c2aa0aa4314679b0605f16649c5fe175b73",
+    "checksum": "sha256:276ff64e14e8d266e2490d94cc4a10e42b533f1cd67f165d7db7246b197e8fc2"
+  },
+  "components": [],
+  "copied": [
+    {
+      "tag": "w-empty-state",
+      "folder": "ui/w-empty-state",
+      "defines": [
+        "w-empty-state"
+      ],
+      "needs": [
+        "w-empty"
+      ],
+      "source": {
+        "release": "26.46.03",
+        "commit": "c1cb8c2aa0aa4314679b0605f16649c5fe175b73",
+        "file": "src/components/empty-state.js"
+      },
+      "checksum": "sha256:30c20e711194097e8e4ebb3e15cb9d4e82c3a5d0f9a37771b2b62c4e0871b319",
+      "notes": []
+    },
+    {
+      "tag": "w-empty",
+      "folder": "ui/w-empty",
+      "defines": [
+        "w-empty"
+      ],
+      "needs": [],
+      "source": {
+        "release": "26.46.03",
+        "commit": "c1cb8c2aa0aa4314679b0605f16649c5fe175b73",
+        "file": "src/components/empty.js"
+      },
+      "checksum": "sha256:cccaa7b1164885c9b1a8aaa0720bf008a6413046aec0c8f85f0d23dc704b1b09",
+      "notes": []
+    },
+    {
+      "tag": "w-snackbar",
+      "folder": "ui/w-snackbar",
+      "defines": [
+        "w-snackbar"
+      ],
+      "needs": [],
+      "source": {
+        "release": "26.46.03",
+        "commit": "c1cb8c2aa0aa4314679b0605f16649c5fe175b73",
+        "file": "src/components/snackbar.js"
+      },
+      "checksum": "sha256:edbc18db2f0d1c81c93d89d86c1be1bd826f0b6b7fc937fb2424dec5c4727419",
+      "notes": []
+    }
+  ]
+}

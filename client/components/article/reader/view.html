@@ -1,0 +1,15 @@
+<logic :if="articles.found">
+  <header class="heading">
+    <h1>{articles.name}</h1>
+    <w-btn color="primary" :href="articles.editHref()">Edit</w-btn>
+  </header>
+  <p class="body">{articles.text}</p>
+</logic>
+<logic :if="articles.missing">
+  <w-empty-state headline="No article has this name" :text="articles.name">
+    <w-btn color="primary" :href="articles.editHref()">Write it</w-btn>
+  </w-empty-state>
+</logic>
+<logic :if="articles.problem">
+  <p class="problem" role="alert">{articles.problem}</p>
+</logic>

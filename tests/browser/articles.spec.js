@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test';
+
+const name = `Browser test ${Date.now()}`;
+const address = encodeURIComponent(name);
+const first = '100% sure: %s, %20 and <b>plain text</b>';
+const second = 'A second text.';
+const shots = process.env.SHOTS;
+const sizes = { phone: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } };
+
+async function picture(page, label) {
+    if (!shots) return;
+    for (const [size, viewport] of Object.entries(sizes)) {
+        await page.setViewportSize(viewport);
+        await page.screenshot({ path: `${shots}/${label}-${size}.png`, animations: 'disabled' });
+    }
+}
+
+test('creates an article, reads it and edits it', async ({ page }) => {
+    const problems = [];
+    page.on('pageerror', (error) => problems.push(error.message));
+    await page.goto('/');
+    await page.getByLabel('New article name').fill(name);
+    await page.getByRole('button', { name: 'Create' }).click();
+    await page.getByLabel('Text').fill(first);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Article saved')).toBeVisible();
+    await picture(page, 'edit');
+    await page.goto(`/${address}`);
+    await expect(page.locator('.body')).toHaveText(first);
+    await picture(page, 'read');
+    await page.getByRole('link', { name: 'Edit' }).click();
+    await page.getByLabel('Text').fill(second);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Article saved')).toBeVisible();
+    await page.getByRole('link', { name: 'Cancel' }).click();
+    await expect(page.locator('.body')).toHaveText(second);
+    await page.goto('/');
+    await expect(page.getByText(name)).toBeVisible();
+    await picture(page, 'list');
+    expect(problems).toEqual([]);
+});
+
+test('shows an empty state for a name that does not exist', async ({ page }) => {
+    await page.goto('/Nothing%20here');
+    await expect(page.getByText('No article has this name')).toBeVisible();
+    await picture(page, 'missing');
+});
+
+test('the service refuses what it must refuse', async ({ request }) => {
+    const path = '/api/articles';
+    const put = (article, text) => request.put(`${path}/${article}`, { data: { text } });
+    expect((await request.get(`${path}/Nothing%20here`)).status()).toBe(404);
+    expect((await put('bad%21name', 'x')).status()).toBe(400);
+    expect((await put('a'.repeat(81), 'x')).status()).toBe(400);
+    expect((await put('Large', 'a'.repeat(65537))).status()).toBe(413);
+    expect((await put('Percent%20text', first)).status()).toBe(200);
+    expect((await (await request.get(`${path}/Percent%20text`)).json()).text).toBe(first);
+});

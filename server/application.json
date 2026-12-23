@@ -1,0 +1,4 @@
+{
+  "server": { "host": "127.0.0.1", "port": 8080, "maxbody": 524288 },
+  "datasource": { "driver": "sqlite", "url": "${ARTICLES_DATABASE_URL}" }
+}

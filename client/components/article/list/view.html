@@ -1,0 +1,18 @@
+<h1>Articles</h1>
+<div class="create">
+  <w-text-field label="New article name" maxlength="80" on:input="articles.nameTyped($event)"></w-text-field>
+  <w-btn color="primary" on:click="articles.create()">Create</w-btn>
+</div>
+<logic :if="articles.problem">
+  <p class="problem" role="alert">{articles.problem}</p>
+</logic>
+<logic :if="articles.isEmpty">
+  <w-empty-state headline="No articles yet" text="Type a name above and write the first one."></w-empty-state>
+</logic>
+<logic :if="articles.entries.length > 0">
+  <w-list border rounded>
+    <loop :for="entry of articles.entries">
+      <w-list-item :title="entry.name" :href="entry.href"></w-list-item>
+    </loop>
+  </w-list>
+</logic>

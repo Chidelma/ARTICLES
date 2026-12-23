@@ -1,0 +1,10 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--w-surface); color: var(--w-text); font-family: var(--w-font-family); line-height: var(--w-line-height-relaxed); }
+h1 { margin: 0; font-size: var(--w-font-3xl); line-height: var(--w-line-height-snug); overflow-wrap: anywhere; }
+.page { display: grid; gap: var(--w-space-6); max-width: 44rem; margin: 0 auto; padding: var(--w-space-6) var(--w-space-4); }
+.create { display: flex; flex-wrap: wrap; align-items: center; gap: var(--w-space-3); }
+.create w-text-field { flex: 1 1 14rem; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--w-space-3); }
+.body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; gap: var(--w-space-3); }
+.problem { margin: 0; color: var(--w-danger); }
