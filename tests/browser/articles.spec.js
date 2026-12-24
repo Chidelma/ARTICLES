@@ -71,6 +71,29 @@ test('the page links its own tab icon', async ({ page, request }) => {
     expect(await icon.text()).toContain('<svg');
 });
 
+test('every page has a tab title', async ({ page }) => {
+    const article = 'Title-test';
+    await page.request.put(`/api/articles/${article}`, { data: { text: first } });
+    const titles = {
+        '/': 'Articles',
+        [`/${article}`]: `${article} · Articles`,
+        [`/edit/${article}`]: `Edit ${article} · Articles`,
+        '/Nothing-here': 'Nothing-here · Articles',
+    };
+    for (const [path, title] of Object.entries(titles)) {
+        await page.goto(path);
+        await expect(page).toHaveTitle(title);
+    }
+});
+
+test('the top bar has only a line below it', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('header.w-app-bar')).toHaveCSS('border-bottom-width', '1px');
+    for (const side of ['top', 'left', 'right']) {
+        await expect(page.locator('w-app-bar')).toHaveCSS(`border-${side}-width`, '0px');
+    }
+});
+
 test.describe('with the system set to dark', () => {
     test.use({ colorScheme: 'dark' });
 

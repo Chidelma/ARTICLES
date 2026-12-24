@@ -19,6 +19,12 @@ export default class ArticlesServiceTest {
     Assert.equals(true, articles.loaded)
   }
 
+  async testInitializeNamesTheEditTab() {
+    this.articlesClient = { getArticle: async () => ({ name: 'One', text: '' }) }
+    await this._articlesAt('/edit/One').initialize()
+    Assert.equals('Edit One · Articles', document.title)
+  }
+
   async testSaveMarksTheArticleSaved() {
     this.articlesClient = { putArticle: async (name, draft) => ({ name, text: draft.text }) }
     const articles = this.construct(ArticlesService)
@@ -79,6 +85,7 @@ export default class ArticlesServiceTest {
   /** @param {string} path */
   _articlesAt(path) {
     globalThis.location = /** @type {Location} */ ({ pathname: path })
+    globalThis.document = /** @type {Document} */ ({ title: '' })
     return this.construct(ArticlesService)
   }
 }

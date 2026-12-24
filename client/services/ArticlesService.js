@@ -3,6 +3,9 @@ export default class ArticlesService {
   static _rootPath = '/'
   static _editPrefix = '/edit/'
   static _missingStatus = 404
+  static _siteName = 'Articles'
+  static _titleSeparator = ' · '
+  static _editTitleStart = 'Edit '
   static _namePattern = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/
   static _nameRule = 'A name uses letters A to Z, numbers, - and _. It starts with a letter or number.'
   static _failureText = 'Something went wrong. Please try again.'
@@ -62,7 +65,20 @@ export default class ArticlesService {
       await this._list()
       return
     }
-    await this._load(this._nameIn(path))
+    const name = this._nameIn(path)
+    document.title = this._tabTitleOf(path, name)
+    await this._load(name)
+  }
+
+  /** @param {string} path @param {string} name @returns {string} */
+  _tabTitleOf(path, name) {
+    const page = `${this._titleStartOf(path)}${name}`
+    return `${page}${ArticlesService._titleSeparator}${ArticlesService._siteName}`
+  }
+
+  /** @param {string} path @returns {string} */
+  _titleStartOf(path) {
+    return path.startsWith(ArticlesService._editPrefix) ? ArticlesService._editTitleStart : ''
   }
 
   /** @param {Event} event @returns {string} */

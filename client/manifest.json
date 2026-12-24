@@ -9,6 +9,13 @@
   ],
   "tac": {
     "blockingScripts": ["/shared/scripts/ThemeDefault.js"],
+    "metadata": {
+      "routes": {
+        "/": {"title": "Articles"},
+        "/_name": {"title": "Articles"},
+        "/edit/_name": {"title": "Edit · Articles"}
+      }
+    },
     "scripts": ["/shared/assets/duvay/duvay.min.js"],
     "styles": ["/shared/assets/duvay/duvay.min.css", "/shared/styles/app.css"],
     "styleSources": {
