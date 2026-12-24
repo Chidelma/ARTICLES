@@ -1,5 +1,5 @@
 :scope { display: grid; gap: var(--w-space-5); }
 h1 { margin: 0; font-size: clamp(var(--w-font-xl), 6vw, var(--w-font-3xl)); line-height: var(--w-line-height-snug); overflow-wrap: anywhere; }
 .actions { display: flex; gap: var(--w-space-3); }
-.problem { margin: 0; color: var(--w-danger); }
+.problem { margin: 0; color: var(--w-error); }
 w-textarea { display: block; padding-top: var(--w-space-4); }

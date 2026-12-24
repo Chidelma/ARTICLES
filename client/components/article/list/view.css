@@ -2,4 +2,4 @@
 h1 { margin: 0; font-size: clamp(var(--w-font-xl), 6vw, var(--w-font-3xl)); line-height: var(--w-line-height-snug); overflow-wrap: anywhere; }
 .create { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--w-space-3); }
 .create w-text-field { flex: 1 1 14rem; }
-.problem { margin: 0; color: var(--w-danger); }
+.problem { margin: 0; color: var(--w-error); }

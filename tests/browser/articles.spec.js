@@ -23,6 +23,7 @@ test('creates an article, reads it and edits it', async ({ page }) => {
     await page.getByLabel('New article name').fill('two words');
     await page.getByRole('button', { name: 'Create' }).click();
     await expect(page.getByRole('alert')).toContainText('A name uses');
+    await expect(page.getByRole('alert')).toHaveCSS('color', 'rgb(179, 38, 30)');
     await page.getByLabel('New article name').fill(name);
     await page.getByRole('button', { name: 'Create' }).click();
     await page.getByLabel('Text').fill(first);
