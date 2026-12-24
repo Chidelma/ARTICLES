@@ -8,6 +8,7 @@
     {"src": "/shared/assets/icon.svg", "sizes": "any", "type": "image/svg+xml"}
   ],
   "tac": {
+    "blockingScripts": ["/shared/scripts/ThemeDefault.js"],
     "scripts": ["/shared/assets/duvay/duvay.min.js"],
     "styles": ["/shared/assets/duvay/duvay.min.css", "/shared/styles/app.css"],
     "styleSources": {

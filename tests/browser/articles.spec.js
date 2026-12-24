@@ -70,3 +70,23 @@ test('the page links its own tab icon', async ({ page, request }) => {
     expect(icon.status()).toBe(200);
     expect(await icon.text()).toContain('<svg');
 });
+
+test.describe('with the system set to dark', () => {
+    test.use({ colorScheme: 'dark' });
+
+    test('every page has the dark background and light text', async ({ page }) => {
+        await page.request.put('/api/articles/Dark-test', { data: { text: first } });
+        for (const path of ['/', '/Dark-test', '/edit/Dark-test', '/Nothing-here']) {
+            await page.goto(path);
+            await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(28, 34, 36)');
+            await expect(page.locator('body')).toHaveCSS('color', 'rgb(238, 238, 238)');
+        }
+    });
+
+    test('an error uses the dark error colour', async ({ page }) => {
+        await page.goto('/');
+        await page.getByLabel('New article name').fill('two words');
+        await page.getByRole('button', { name: 'Create' }).click();
+        await expect(page.getByRole('alert')).toHaveCSS('color', 'rgb(242, 184, 181)');
+    });
+});
